@@ -1,0 +1,84 @@
+### ─────────────────────────────────────────────────────────────
+### Order Management System — Sample API Requests
+### Base URL: http://localhost:8080 (API Gateway)
+### ─────────────────────────────────────────────────────────────
+
+### 1. Place a single-item order
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{
+  "customerId": "CUST-001",
+  "items": [
+    {
+      "skuCode": "SKU-LAPTOP-001",
+      "productName": "MacBook Pro 14\"",
+      "quantity": 1,
+      "price": 1999.99
+    }
+  ]
+}
+
+###
+
+### 2. Place a multi-item order
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{
+  "customerId": "CUST-002",
+  "items": [
+    {
+      "skuCode": "SKU-PHONE-002",
+      "productName": "iPhone 15 Pro",
+      "quantity": 2,
+      "price": 1099.99
+    },
+    {
+      "skuCode": "SKU-HEADPHONE-003",
+      "productName": "AirPods Pro",
+      "quantity": 1,
+      "price": 249.99
+    }
+  ]
+}
+
+###
+
+### 3. Get all orders
+GET http://localhost:8080/api/orders
+
+###
+
+### 4. Get order by order number (replace with real UUID from response)
+GET http://localhost:8080/api/orders/{{orderNumber}}
+
+###
+
+### 5. Check inventory directly (Inventory Service)
+POST http://localhost:8082/api/inventory/check
+Content-Type: application/json
+
+[
+  { "skuCode": "SKU-LAPTOP-001", "quantity": 1 },
+  { "skuCode": "SKU-PHONE-002",  "quantity": 2 }
+]
+
+###
+
+### 6. Eureka registered services
+GET http://localhost:8761/eureka/apps
+Accept: application/json
+
+###
+
+### 7. Actuator health — Order Service (via gateway)
+GET http://localhost:8080/actuator/health
+
+###
+
+### 8. Actuator health — direct service access
+GET http://localhost:8081/actuator/health
+GET http://localhost:8082/actuator/health
+GET http://localhost:8083/actuator/health
+GET http://localhost:8084/actuator/health
